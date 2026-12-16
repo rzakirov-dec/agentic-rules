@@ -86,7 +86,47 @@ git clone git@github-decima:sdg-de/Decima.git once
 git clone git@github-decima:sdg-de/once_knowledge.git
 ```
 
-`once` нужен аналитике ради ключа BigQuery (п. 8) и A/B-лаборатории. Разработка Децимы (её ветки и worktree, Node.js, окружение бэкенда) и Lucy — не здесь: их диспетчеры переносят свои правила и рабочие копии сами. Пока этого не сделано, диспетчеры Децимы и Lucy остаются на ноутбуке.
+`once` нужен аналитике ради ключа BigQuery (п. 8) и A/B-лаборатории, а ещё это репозиторий Децимы. Разработка Децимы на этом компьютере — п. 6a. Lucy переносит свои правила и рабочие копии сама; пока этого не сделано, её диспетчер остаётся на ноутбуке.
+
+## 6a. Разработка Децимы
+
+Нужна, только если сюда переезжает диспетчер Децимы (п. 13). До переезда Децимой занимается ноутбук: этот компьютер её код не правит.
+
+Правила работы с кодом — `AB_Lab/DECIMA_AB_Dashboard/CLAUDE.md` на `origin/main`. Коротко: каждая задача в своём worktree `~/PycharmProjects/once-worktrees/<задача>` на ветке `claude/<задача>` от свежего `origin/main`; push в `main` — это выкат на прод примерно за 10 минут, только с «да» пользователя.
+
+1. **Второй remote `internal`** — внутренний GitLab, работает только под VPN (п. 1). Адрес взять на ноутбуке и добавить так же:
+
+   ```bash
+   git -C ~/PycharmProjects/once remote get-url internal   # на ноутбуке
+   git -C ~/PycharmProjects/once remote add internal <адрес>
+   ```
+
+2. **Бэкенд, Python 3.11** (на проде 3.10 — возможностями 3.11+ не пользоваться). Одно окружение в основной папке, worktree пользуются им:
+
+   ```bash
+   cd ~/PycharmProjects/once/AB_Lab/DECIMA_AB_Dashboard/nextjs_migration/backend_api
+   uv venv --python 3.11 .venv
+   uv pip install --python .venv/bin/python -r requirements.txt -r ../../ab_test_utils/requirements.txt
+   .venv/bin/python -m pytest -q   # проверка: полный прогон
+   ```
+
+   Ловушка: локальный API и pytest сами находят ключ BigQuery по зашитым путям (п. 8) и могут писать в прод. Тесты, которые трогают BigQuery, должны его заглушать — см. память `decima-local-api-bq-credentials`.
+
+3. **Фронт, Node.js** (на ноутбуке 24, на проде 18 — возможностями новее 18 не пользоваться): `brew install node`, затем в `nextjs_migration/frontend` каждого нового worktree `npm ci`; проверки — `npm run lint`, `npm run test`, `npm run build`.
+
+4. **Хук `pre-push`** в репозиторий не входит: скопировать с ноутбука `~/PycharmProjects/once/.git/hooks/pre-push` в то же место, `chmod +x`. Он гоняет тесты `ab_test_utils`; в worktree им нужен настоящий каталог метрик `ab_test_utils/metrics.db` (с таблицей `metrics`) — положить копию, а не пропускать хук.
+
+5. **Локальные ветки и worktree не переносятся** через GitHub: незапушенная работа есть только на ноутбуке, а push любой ветки — только с «да» пользователя. Перед переездом на ноутбуке посмотреть `git -C ~/PycharmProjects/once worktree list` и ветки без upstream (`git branch -vv`). Нужные перенести файлом:
+
+   ```bash
+   git -C ~/PycharmProjects/once bundle create ~/decima-branches.bundle <ветка> [<ветка> …]   # на ноутбуке, файл — AirDrop-ом
+   git -C ~/PycharmProjects/once fetch ~/decima-branches.bundle '<ветка>:<ветка>'          # здесь
+   git -C ~/PycharmProjects/once worktree add ~/PycharmProjects/once-worktrees/<задача> <ветка>
+   ```
+
+   Незакоммиченные правки основной папки ноутбука (там чужая работа Codex) не переносить. Базы и данные прода не копировать.
+
+6. **Доступ к серверу** Децимы (SSH под VPN): ключ и запись в `~/.ssh/config` — руками, как в п. 3. Адреса и настройки прода в этом репозитории не хранятся: они в журнале и памяти диспетчера на ноутбуке и в runbook-ах репозитория Децимы.
 
 ## 7. База знаний и Once_researches — у них нет remote
 
@@ -164,6 +204,6 @@ PY
 ## 13. Переезд диспетчера
 
 1. На старом компьютере: диспетчер дописывает журнал, карточки на доске актуальны; `bin/sync.sh`.
-2. На новом: новая сессия в нужной папке, `/dispatcher` или `/ab-dispatcher`; она читает доску, журнал и базу знаний.
+2. На новом: новая сессия в нужной папке, `/dispatcher`, `/ab-dispatcher` или `/decima-dispatcher`; она читает доску, журнал и базу знаний. Журнал Децимы `decima_board.md` в git не входит — перенести файлом вместе с файлами памяти «(только ноутбук)» из `memory/once/`, если они нужны.
 3. Id новой сессии — в ``~/.claude/dispatcher/registry.json` на macmini`, из реестра старого компьютера — убрать.
 4. Старую сессию архивировать, на доске отметить «диспетчер X с <даты> — на macmini».

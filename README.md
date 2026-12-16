@@ -2,15 +2,15 @@
 
 Правила работы Claude Code для аналитики Once: диспетчеры Once и A/B, приёмка, навыки, автопамять.
 
-Децима и Lucy переносят свои правила сами (их диспетчеры); их файлы, оказавшиеся в общих папках `~/.claude/agents` и `~/.claude/dispatcher`, в git не входят. Личных проектов здесь нет. Один репозиторий на все компьютеры пользователя, чтобы новая сессия на любом из них работала одинаково.
+Децима (с 16.12): навык `decima-dispatcher`, приёмщик `decima-reviewer`, память проектов `~/PycharmProjects/once` и `once/AB_Lab/DECIMA_AB_Dashboard`. Журнал `decima_board.md` и файлы памяти с деталями прода остаются только на ноутбуке (`.gitignore`). Lucy переносит свои правила сама; её файлы, оказавшиеся в общих папках `~/.claude/agents` и `~/.claude/dispatcher`, в git не входят. Личных проектов здесь нет. Один репозиторий на все компьютеры пользователя, чтобы новая сессия на любом из них работала одинаково.
 
 ## Что здесь лежит
 
 | Папка | Что | Куда ставится на компьютере |
 |---|---|---|
 | `claude/CLAUDE.md` | глобальные инструкции | `~/.claude/CLAUDE.md` |
-| `claude/skills/` | регламенты диспетчеров аналитики (`dispatcher`, `ab-dispatcher`) и `/overview` | `~/.claude/skills/<имя>` |
-| `claude/agents/` | субагент-приёмщик `acceptance-reviewer` | `~/.claude/agents/` |
+| `claude/skills/` | регламенты диспетчеров аналитики (`dispatcher`, `ab-dispatcher`), Децимы (`decima-dispatcher`) и `/overview` | `~/.claude/skills/<имя>` |
+| `claude/agents/` | субагенты-приёмщики `acceptance-reviewer` и `decima-reviewer` | `~/.claude/agents/` |
 | `dispatcher/COMMON.md` | общие правила всех диспетчеров | `~/.claude/dispatcher/COMMON.md` |
 | `dispatcher/*board.md` | журналы диспетчеров (дописываются в конец) | `~/.claude/dispatcher/` |
 | `dispatcher/registry.json` (в git не входит) | id сессий-диспетчеров **этого** компьютера | `~/.claude/dispatcher/registry.json` |

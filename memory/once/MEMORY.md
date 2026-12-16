@@ -1,0 +1,22 @@
+- [Product context location](product-context-location.md) — Once_researches/product_context + docs/bq_table_specs; DECIMA copy of specs is stale
+- [Gems units convention](gems-units-convention.md) — credits and SKU pack sizes are ×10; XL = coinpack16600 = 1660 Gems; VIP mart labels
+- [Research report format](research-report-format.md) — Jira comment by default, HTML only for big research; plan first
+- [Stage 5 step log](stage5-step-log.md) — read STEP_LOG.md first after compaction; append a row after every Stage 5 step
+- [Decima Slack mentions](decima-slack-mentions.md) — since 12.12 alerts post as Once app "Decima" with buttons; all mentions <@member ID>; old Decima Alerts orphaned (только ноутбук)
+- [Decima critical backup](decima-critical-backup.md) — only irreplaceable data; runbook CRITICAL_BACKUP_RUNBOOK.md; SERVICE_SLACK_* env for ops alerts (только ноутбук)
+- [Decima Stage 6 plan](decima-stage6-plan.md) — rename feature: Stage 6 plan doc, key post-rename breakages, D1–D9 accepted; Stage 8 plan EXPERIMENT_ID_MIGRATION_STAGE_8_PLAN.md, E1–E9 accepted 11 Nov
+- [Decima Stage 6 worklog](decima-stage6-worklog.md) — read STAGE6_WORKLOG.md first after compaction (night 11 Nov: STAGE7_NIGHT_PLAN_2026-11-11.md first); update per checkpoint; night = local only
+- [Auto-create work](auto-create-night-log.md) — branch claude/auto-experiment-creation in own worktree; read NIGHT-LOG first after compaction (только ноутбук)
+- [PA-499 progress](pa499-progress.md) — dashboard 1483 media levels/video task; read adhoc/pa499_animator_media_dashboard/PROGRESS.md first, log every step
+- [Decima prod change timing](decima-prod-change-timing.md) — user-affecting prod work only from ~18:00 UTC; daytime read-only/local
+- [Decima test-only prod experiments](decima-test-only-prod-experiments.md) — renames/tests only on test or Once experiments, list them in advance; never Joi/Eva; Stage 7 gate shortened to 48h (18 Nov)
+- [Fable acceptance loop](fable-acceptance-loop.md) — side-session work is "conditionally done" only after a Fable 5.2 reviewer OKs it; rework loop, max 3 rounds, owner accepts
+- [Decima dispatcher](decima-dispatcher.md) — session "Децима: диспетчер" + skill /decima-dispatcher, kanban artifact board (db `cards`); workers in worktrees
+- [Metric versioning night](metric-versioning-night.md) — 2026-11-16 overnight PR1b/PR3/PR5a/PR4 tracks; read night plan note first after compaction (только ноутбук)
+- [Decima Streamlit retired](decima-streamlit-retired.md) — legacy Streamlit UI is not deployed and will be removed; don't fix or test it
+- [Decima local API BQ creds](decima-local-api-bq-credentials.md) — local API and pytest reach prod BQ via hard-coded creds; 22.11 tests wrote 2 rows; stub BQ in conftest
+- [Decima MCP dispatcher](decima-mcp-dispatcher.md) — session «Decima MCP разработка» dispatches MCP + metric-versioning workers by decima-dispatcher rules (только ноутбук)
+- [Decima prod env sources](decima-prod-env-sources.md) — API flags in systemd drop-ins, not .runtime.env; catalog real path data/metric_catalog; pre-push hook needs real local metrics.db (только ноутбук)
+- [Decima Stage 8A](decima-stage8a.md) — branch claude/stage8a-additive-1130 (local); plan 10a/10b; A8→8B, A10/A11 own PRs and why (только ноутбук)
+- [Decima local walkthrough data](decima-local-walkthrough-data.md) — stream one experiment's results read-only from prod; storage-mode env, metadata row, writer-fence function (только ноутбук)
+- [Decima precompute benchmarking](decima-precompute-benchmarking.md) — local harness method, prod factor 1.83, Mac swap limits; evidence commit ba3d662b1 (только ноутбук)
