@@ -247,3 +247,35 @@ ONCE_KB_REPO=~/PycharmProjects/once_knowledge mcp/.venv/bin/python -m pytest -q 
 ```
 
 Туннель открывает панель; `/lucy-dispatcher` в новой сессии читает доску и страницу проекта.
+
+## 15. Диспетчер A/B и эксперименты
+
+Подробно — [claude/skills/ab-dispatcher/workspace.md](claude/skills/ab-dispatcher/workspace.md): что лежит в `AB_Confluence`, к чему нужен доступ, что не переносится.
+
+1. `AB_Confluence` копируется вместе с базой знаний (п. 7). Как и база знаний, её правит только один компьютер — тот, где живёт диспетчер A/B. Перед переездом диспетчера — свежая копия со старого компьютера (`rsync -a` без `--delete`: удалённое на источнике на приёмнике останется):
+
+   ```bash
+   rsync -a ~/PycharmProjects/AB_Confluence lmao@<mac-mini>.local:PycharmProjects/
+   ```
+
+2. Итог эксперимента пишется в базу знаний: карточка, реестр, коммит. Пока у базы нет общего remote, её правит только компьютер диспетчера Once (п. 7). Поэтому диспетчер A/B переезжает **вместе** с диспетчером Once. Если он переехал один, итоги в базу пишет диспетчер Once по готовому тексту из `experiments/<N>/`.
+3. Для экспериментов нужны:
+   - репозиторий `once` (п. 6);
+   - ключ BigQuery и токен Decima в связке ключей (п. 8);
+   - MCP `decima` (п. 10);
+   - пакет `atlassian-python-api` из `requirements.txt` (п. 9): без него не работают рендер и `--dry-run` публикации (`add_results/`, `creating_doc/`, `build_page_body.py` в папках экспериментов).
+
+   Скрипты в `experiments/<N>/` берут токен Decima из той же связки ключей.
+4. Confluence и Jira — только через встроенный браузер: войти в `getonce.atlassian.net` руками (п. 5). API-токен не работает. Старый токен, зашитый в `creating_doc/` и `add_results/`, не использовать и никуда не копировать; из скриптов публикации запускать только `add_results/add_analysis_to_confluence.py <N> --dry-run`.
+5. Запланированные задачи A/B (`702-decima-autoupdate-on*`, `ab-667-desktop-harm-check`) были разовыми и уже отработали: в планировщике их нет, переносить нечего. Их тексты лежат в `reference/scheduled-tasks/` только для справки, **заново не создавать**. Новые задачи A/B создаются на компьютере диспетчера A/B и только по новой просьбе пользователя (п. 11).
+6. Проверка:
+   - [ ] `/ab-dispatcher` в новой сессии из `~/PycharmProjects/AB_Confluence` читает журнал `~/.claude/dispatcher/ab_board.md` и свои карточки на доске, называет идущие эксперименты;
+   - [ ] сессия в `~/PycharmProjects/AB_Confluence` видит память проекта (спросить: «как называем платформы в отчётах?» — Apple / Google);
+   - [ ] токен Decima на месте: `security find-generic-password -s decima-api-token >/dev/null && echo ok`; MCP `decima` отвечает на `get_my_capabilities`;
+   - [ ] `~/.venvs/once/bin/python -c "import atlassian, google.cloud.bigquery, db_dtypes, scipy, statsmodels, yaml, bs4"` без ошибок;
+   - [ ] страница PA открывается во встроенном браузере и читается через `/wiki/api/v2/pages/<id>`.
+7. Переезд диспетчера A/B (дополнение к п. 13). Рабочие сессии экспериментов остаются на старом компьютере. Перед переездом:
+   - журнал `README.md` каждого идущего эксперимента актуален;
+   - нужные отчёты приёмки лежат в `experiments/<N>/checks/`: заметки сессий в `~/Library/Application Support/Claude/side-session-notes/` не переносятся.
+
+   На новом компьютере по каждому эксперименту стартует новая сессия и продолжает по `README.md`.
