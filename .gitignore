@@ -35,7 +35,6 @@ dispatcher/decima_kanban.html
 # Кадровое и личное — только на ноутбуке, в GitHub не уходит (решение 15.12, можно пересмотреть)
 memory/Once-researches/analytics-team-review.md
 memory/Once-researches/team-1on1-private.md
-# Lucy ведёт свои правила отдельно: её файлы, оказавшиеся в общих папках-ссылках, в git не входят.
 # Децима: журнал и часть памяти — только на ноутбуке (в них адреса и настройки прода, Slack ID, id сессий).
 dispatcher/decima_board.md
 memory/once/decima-critical-backup.md

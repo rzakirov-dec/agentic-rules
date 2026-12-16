@@ -86,7 +86,7 @@ git clone git@github-decima:sdg-de/Decima.git once
 git clone git@github-decima:sdg-de/once_knowledge.git
 ```
 
-`once` нужен аналитике ради ключа BigQuery (п. 8) и A/B-лаборатории, а ещё это репозиторий Децимы. Разработка Децимы на этом компьютере — п. 6a. Lucy переносит свои правила и рабочие копии сама; пока этого не сделано, её диспетчер остаётся на ноутбуке.
+`once` нужен аналитике ради ключа BigQuery (п. 8) и A/B-лаборатории, а ещё это репозиторий Децимы. Разработка Децимы на этом компьютере — п. 6a. Lucy — п. 14.
 
 ## 6a. Разработка Децимы
 
@@ -204,6 +204,46 @@ PY
 ## 13. Переезд диспетчера
 
 1. На старом компьютере: диспетчер дописывает журнал, карточки на доске актуальны; `bin/sync.sh`.
-2. На новом: новая сессия в нужной папке, `/dispatcher`, `/ab-dispatcher` или `/decima-dispatcher`; она читает доску, журнал и базу знаний. Журнал Децимы `decima_board.md` в git не входит — перенести файлом вместе с файлами памяти «(только ноутбук)» из `memory/once/`, если они нужны.
+2. На новом: новая сессия в нужной папке, `/dispatcher`, `/ab-dispatcher`, `/decima-dispatcher` или `/lucy-dispatcher`; она читает доску, журнал и базу знаний. Журнал Децимы `decima_board.md` в git не входит — перенести файлом вместе с файлами памяти «(только ноутбук)» из `memory/once/`, если они нужны.
 3. Id новой сессии — в ``~/.claude/dispatcher/registry.json` на macmini`, из реестра старого компьютера — убрать.
 4. Старую сессию архивировать, на доске отметить «диспетчер X с <даты> — на macmini».
+
+## 14. Lucy (эпик PA-505)
+
+Регламент диспетчера — навык `/lucy-dispatcher`. bootstrap ставит ссылку на каждый навык отдельно: на компьютере, где bootstrap уже запускался, после появления навыка запустить его ещё раз.
+
+Диспетчер Lucy пишет в базу знаний (`projects/joana_once.md`) и опирается на `Once_researches/adhoc/lucy_once/BOARD.md`. Поэтому он живёт на том же компьютере, что диспетчер Once (п. 7), и переезжает вместе с ним или после него, когда на старом нет начатых выкладок. Перед переездом — свежая копия обеих папок по п. 7.
+
+**Перед переездом, на старом компьютере:**
+- Ветки `once_lucy`, которых нет в `origin/main`, — слить в `main` или запушить отдельной веткой (по «да» пользователя). Локальные ветки и worktree `~/PycharmProjects/once_lucy_worktrees/*` не переносятся. Ветки-копии (`*-pre-rebase-*`) и ветки, чьё содержимое уже в `main`, — удалить после проверки.
+- Планы выкладок и журналы из папки заметок диспетчера — итог в базе знаний (`projects/joana_once.md`); сама папка не переносится.
+
+**На новом компьютере:**
+
+```bash
+cd ~/PycharmProjects
+git clone git@github-decima:sdg-de/once_lucy.git
+cd once_lucy/mcp
+uv venv --python 3.11 .venv
+uv pip install --python .venv/bin/python -r requirements.lock -r requirements-data.lock -e ".[test,data]"
+```
+
+Python 3.11 и lock-файлы — как в CI и в образе сервера.
+
+- `once_knowledge` — п. 6; база знаний и Once_researches — п. 7.
+- Docker Desktop: `brew install --cask docker-desktop` — сборка образа MCP-сервера; `gcloud-cli` уже в Brewfile. Вход **руками**: `gcloud auth login` и `gcloud auth application-default login`.
+- Если DNS роутера не находит `*.pkg.dev` — образ отправлять через публичный DNS или из Cloud Shell (подробности — в базе знаний).
+- Корневые тесты плагинов с настоящим Hermes требуют исходников Hermes Agent той версии, что на Lucy (на 16.12.2026 — v0.22.2; версия — на странице проекта в базе), путь — в `HERMES_SRC`. Без них эти тесты пропускаются.
+- **Руками:** SSH-ключ туннеля к панели Lucy — со старого компьютера, как ключ GitHub (п. 3), не через git и облако; пароль панели — у пользователя. Ключи и токены Lucy живут в её панели и в Secret Manager — на компьютер их не переносить.
+- Диспетчер: новая сессия в `~/PycharmProjects/Once_researches`, `/lucy-dispatcher`; её id — в реестр этого компьютера, старая архивируется (п. 13).
+
+**Проверка:**
+
+```bash
+cd ~/PycharmProjects/once_lucy
+(cd mcp && .venv/bin/python -m pytest -q)
+mcp/.venv/bin/python -m pytest -q tests
+ONCE_KB_REPO=~/PycharmProjects/once_knowledge mcp/.venv/bin/python -m pytest -q tests
+```
+
+Туннель открывает панель; `/lucy-dispatcher` в новой сессии читает доску и страницу проекта.
