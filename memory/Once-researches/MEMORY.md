@@ -1,0 +1,45 @@
+# Memory Index
+
+- [Once knowledge base](once-knowledge-base.md) — single KB repo Once_Analytics_Knowledge: read first, write team facts there (not here)
+
+- [Budget recommender → prod](budget-recommender-prod.md) — Once weekly budget report: MSSQL source, env config, geo-flag layer, going to Airflow/GitLab
+- [LTV prediction v2](ltv-prediction-v2.md) — Once LTV D540: decided LTV XY+ (XY + interval/rule + fact projection), C5 frozen
+- [User behavior clustering](user-behavior-clustering.md) — Once segmentation: frozen D7/D30 segments, replay layer, user wants it productionized
+- [Weekly Report Reg_SourceGroup](weekly-report-reg-sourcegroup.md) — Once weekly filter Web/App reg: MSSQL→DE copy→BQ→Superset 8393/8394; server UTC, activity archive dwh
+- [Superset browser automation](superset-browser-automation.md) — async chart data polling, CSP no-eval, window.name file bridge, Airflow REST
+- [Status in Russian](feedback-russian-status.md) — all recaps, questions, buttons to the user in Russian
+- [Marketing monthly KPI](marketing-monthly-kpi.md) — dashboard 1630 on v2/dataset 9579 since 11.11, no Meta fee; VM11 passed, test objects deleted 16.11 — closed
+- [Event catalog gaps](event-catalog-gaps.md) — undocumented Once front/back events vs Confluence PA catalogs; plan in adhoc/event_catalog_gaps
+- [MSSQL annals lineage](mssql-annals-lineage.md) — Once events in MSSQL uDates → OLAP; read-only rule; service-regid events lost in BQ
+- [Commission rates dim](commission-rates-dim.md) — store commission tables for Weekly Report; rate = finance ER_wo_VAT (cards→Web); Nov 2026 finance rates (07.12) + Dec placeholder; RC autorefresh verified 07.12 (Cross only); Legacy 1403 reads prod purchases → manual prod Purchases_Fill after rate changes
+- [One Click wallet gap](oneclick-wallet-gap.md) — Once One Click ignores Apple/Google Pay by spec (451/524/592); same as Joi IFRIEND-16850 fix
+- [Analytics team review](analytics-team-review.md) — quarterly perf review design (blocks/weights/form), deck link, Q4 product plans file *(только на ноутбуке, в репозиторий не входит)*
+- [Airflow DAG deployment](airflow-dag-deployment.md) — DAG code is DE-only (/opt/airflow/dags), analysts = config rows; user role User, no connections
+- [Lean management decks](feedback-lean-decks.md) — CPO decks and chart reports: takeaway title per chart, reader confirms it on the chart, 2–3 min read, nothing repeated
+- [Once paywall funnels](once-funnels-paywall.md) — dashboard 24 Paywall tab redesign; 30m covers 99.6% purchases, payer/non-payer split needed
+- [Once operators sources](once-operators-sources.md) — creators: MSSQL Multichat_Operators directory + presence (all time); BQ only recent; usertype Animator = operator accounts
+- [Daily marketing Reg Source](marketing-daily-reg-source.md) — dashboard 24 UA tab on v2 table/dataset 9447, accepted 06.11; SQL Agent job 3×/day, Purchases near-real-time
+- [Exec-style dashboards](feedback-exec-dashboards.md) — traffic-light status on top, drill-down below, few tables, no local file refs; no technical text for managers, "как читать" legend, a real graph (text tiles read as text)
+- [Once currency pricing](once-currency-pricing.md) — web fixed per-currency nominals (USD=EUR=GBP), app via stores, FX regulation; olap_purchases price incl. VAT since Nov 2025
+- [PA-439 attribution monitor](pa439-attribution-monitoring.md) — Sandbox proc + job 07:50 UTC, dashboard 2125; stage 2 agreed_v2 3σ+20 + alerts_v deployed 08.12, Fable-accepted; DAG → DE PA-628 (updated 08.12, waiting DE)
+- [No local paths in Jira](feedback-no-local-paths-jira.md) — shared texts (Jira, Confluence, messages) name only Jira keys, links, MSSQL objects; never local repo paths
+- [Research before tests](feedback-research-before-tests.md) — no test designs/prototypes until questions & parameters are solid; fitted params are hypotheses, ask DE/owners
+- [Jira comments voice](feedback-jira-comments-voice.md) — posts as the user: first person singular, only what the task description lacks; follow-ups edit my own comment, not a new one
+- [Lucy dispatcher](lucy-dispatcher.md) — PA-505 has its own dispatcher session; board adhoc/lucy_once/BOARD.md
+- [Spec review scope](feedback-spec-review-scope.md) — split & «Пересечения» not ours; extend existing events, reuse param names, tables; analytics in child specs
+- [Shared dispatcher board](dispatcher-shared-board.md) — one kanban artifact for Once/Децима/Lucy + COMMON.md rules + stateless /overview (18.11)
+- [PA-508 once_knowledge repo](pa508-once-knowledge-repo.md) — core export via KB scripts/export_contributor.py; clone ~/PycharmProjects/once_knowledge (ssh alias github-decima), stage 1 pushed 23.11 (38c72c8); D2 applied 24.11, pushed 24.11 (db72a08), 29.11 (bb2dc1e); push/protection/Jira need «да»
+- [Close stakeholder comments verbatim](feedback-review-against-stakeholder.md) — check "closed?" against their words, reproduce their exact report view (Weekly filters) first
+- [Plurio purchase platform](plurio-purchase-platform.md) — DE package for 4 purchaseplatform tables + source rename, ready 24.11; facts in KB
+- [PA-429 DQ structure](pa429-dq-structure.md) — DQ by Miro tree: shared repo once_knowledge knowledge/dq skeleton pushed 26.11 (4217d51); messages to Lyosha/Vlad need «да»
+- [Lucy #lucy-qa smoke approval](lucy-qa-smoke-approval.md) — standing «да» 27.11: smoke messages as user only in #lucy-qa, on dispatcher request
+- [Team 1:1 notes](team-1on1-private.md) — private Claude doc (tracker, template, per-person tabs); ~/Team_1on1 = archive; content never leaves it *(только на ноутбуке, в репозиторий не входит)*
+- [Canonical metric names](feedback-canonical-metric-names.md) — named metric (ROAS, LTV…) in shared text = KB canon SQL, never a home-made variant
+- [Commit only own paths](feedback-commit-only-own-paths.md) — shared checkouts: `git commit -- <paths>`, plain commit grabs others' staged changes
+- [Explain numbers](feedback-explain-numbers.md) — texts the user voices get a «Как посчитано» crib per number; numbers go to acceptance before «готово»
+- [Platform naming](feedback-platform-naming.md) — platforms in texts: Apple / Google / Web, not iOS / Android
+- [MSSQL ODBC + OpenSSL](mssql-odbc-openssl.md) — pyodbc 'OpenSSL could not be loaded' after brew openssl@4 (03.12): DYLD_LIBRARY_PATH=openssl@3/lib
+- [«Пользователь», не «клиент»](feedback-user-not-client.md) — dashboards and team texts say «пользователь»; dashboard 2165 renamed 09.12
+- [Worktrees in one folder](feedback-worktrees-one-folder.md) — git worktree only in <clone>_worktrees/<task>, never loose in PycharmProjects; remove after merge
+- [Infographic style](feedback-infographic-style.md) — Lucy/Once infographics: HTML card layout like user's Opus examples (sections, takeaways, decision block); my matplotlib mockups rejected 15.12
+- [PA-658 chat buyout](pa658-chat-buyout.md) — выкуп чата: папка adhoc/pa658_chat_buyout, первая волна 15.12, итог в эпик PA-657 до 30.12

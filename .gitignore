@@ -1,0 +1,40 @@
+# Белый список: в репозиторий попадает только перечисленное ниже.
+/*
+!/claude/
+!/dispatcher/
+!/memory/
+!/reference/
+!/docs/
+!/bin/
+!/launchd/
+!/.githooks/
+!/README.md
+!/SETUP.md
+!/.gitignore
+!/.gitattributes
+!/Brewfile
+!/requirements.txt
+!/mcp.example.json
+# Даже внутри разрешённых папок — никогда:
+.env
+.env.*
+*.env
+*service-account*.json
+*.pem
+*.p12
+*.key
+id_rsa*
+id_ed25519*
+*.jsonl
+__pycache__/
+.DS_Store
+*.bak*
+# реестр диспетчеров — свой на каждом компьютере, не синхронизируется
+dispatcher/registry.json
+dispatcher/decima_kanban.html
+# Кадровое и личное — только на ноутбуке, в GitHub не уходит (решение 15.12, можно пересмотреть)
+memory/Once-researches/analytics-team-review.md
+memory/Once-researches/team-1on1-private.md
+# Децима и Lucy ведут свои правила отдельно: их файлы, оказавшиеся в общих папках-ссылках, в git не входят
+claude/agents/decima-reviewer.md
+dispatcher/decima_board.md

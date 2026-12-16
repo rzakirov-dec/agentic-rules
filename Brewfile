@@ -1,0 +1,16 @@
+# brew bundle --file=Brewfile
+tap "microsoft/mssql-release"
+brew "git"
+brew "gh"
+brew "jq"
+brew "gitleaks"
+brew "openssl@3"
+brew "unixodbc"
+brew "uv"
+# Драйвер MSSQL требует принять лицензию Microsoft: ставится отдельной командой из SETUP.md
+cask "gcloud-cli"
+cask "claude"
+cask "pycharm"
+cask "dbeaver-community"
+cask "google-chrome"
+cask "obsidian"

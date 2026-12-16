@@ -1,0 +1,4 @@
+# папка памяти в репозитории	путь проекта от $HOME (из него Claude Code строит slug ~/.claude/projects/<slug>/memory)
+# Здесь только аналитика Once. Децима и Lucy переносят свои правила сами; личные проекты сюда не входят.
+Once-researches	PycharmProjects/Once_researches
+AB-Confluence	PycharmProjects/AB_Confluence

@@ -1,0 +1,35 @@
+#!/bin/bash
+# Проверка перед коммитом: секреты, маркеры конфликта, запрещённые и большие файлы.
+# gitleaks обязателен (brew install gitleaks) — без него коммит не пройдёт, чтобы проверка
+# на всех компьютерах была одинаковой.
+fail=0
+if ! command -v gitleaks >/dev/null; then
+  echo "pre-commit: нет gitleaks — установи: brew install gitleaks" >&2; exit 1
+fi
+gitleaks protect --staged --no-banner --redact -v >&2 || fail=1
+
+added="$(git diff --cached -U0 --no-color -- . ':(exclude).githooks/pre-commit' | grep -E '^\+' | grep -v '^+++')"
+# свои шаблоны (без учёта регистра)
+# 1) форматы ключей и токенов — срабатывают всегда
+strong='-----BEGIN [A-Z ]*PRIVATE KEY-----|"private_key"[[:space:]]*:|"type"[[:space:]]*:[[:space:]]*"service_account"|xox[abprs]-[0-9A-Za-z-]{10,}|hooks\.slack\.com/services/|gh[pousr]_[0-9A-Za-z]{30,}|github_pat_[0-9A-Za-z_]{20,}|sk-ant-[0-9A-Za-z_-]{20,}|decima_pat_[0-9A-Za-z_-]{8,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|eyJ[0-9A-Za-z_-]{10,}\.eyJ[0-9A-Za-z_-]{10,}|bearer [0-9A-Za-z._~+/-]{20,}|[a-z+]+://[^/@[:space:]:]+:[^/@[:space:]]+@'
+# 2) «ключевое слово = значение»: срабатывает, только если в значении есть и буква, и цифра,
+#    нет скобок и точек (вызовы, имена полей) и оно не из одних цифр — так проза и код не ловятся
+kw='(password|passwd|pwd|secret|token|api[_-]?key)[a-z_]{0,20}[[:space:]=:"'\'']+[A-Za-z0-9_+=!@#%^&*-]{8,}|пароль[^:]{0,20}:[[:space:]]*[A-Za-z0-9_+=!@#%^&*-]{6,}'
+hits="$(printf '%s\n' "$added" | grep -i -n -E -e "$strong")"
+hits2="$(printf '%s\n' "$added" | grep -i -n -o -E -e "$kw" | awk '{ v=$0; sub(/^.*[=:"'\'' ]/, "", v); if (v ~ /[A-Za-z]/ && v ~ /[0-9]/ && v !~ /^[0-9]+$/) print }')"
+hits="$hits${hits2:+
+$hits2}"
+if [ -n "$(printf '%s' "$hits" | tr -d '[:space:]')" ]; then
+  echo "pre-commit: похоже на секрет в добавляемых строках:" >&2; printf '%s\n' "$hits" | grep . | cut -c1-100 >&2; fail=1
+fi
+if printf '%s\n' "$added" | grep -q -E '^\+(<{7}|>{7}) '; then
+  echo "pre-commit: в файлах маркеры конфликта слияния (<<<<<<< / >>>>>>>)" >&2; fail=1
+fi
+while IFS= read -r f; do
+  case "$f" in
+    *.env|*/.env|.env*|*service-account*|*.pem|*.p12|*.key|*id_rsa*|*id_ed25519*|*.jsonl)
+      echo "pre-commit: файл не должен попасть в репозиторий: $f" >&2; fail=1;;
+  esac
+  [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 2000000 ] && { echo "pre-commit: файл больше 2 МБ: $f" >&2; fail=1; }
+done < <(git diff --cached --name-only --diff-filter=AM)
+[ $fail = 0 ] || { echo "Коммит остановлен. Ложное срабатывание — исправь шаблон или закоммить руками с --no-verify, посмотрев глазами." >&2; exit 1; }

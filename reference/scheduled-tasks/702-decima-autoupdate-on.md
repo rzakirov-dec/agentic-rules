@@ -1,0 +1,17 @@
+---
+name: 702-decima-autoupdate-on
+description: Включить Auto update у эксперимента 702 в DECIMA, если данные за 07.12 загружены
+---
+
+Задача по просьбе пользователя (r.zakirov@getonce.com), данной 07.12.2026 в сессии эксперимента 702: «завтра можешь тогда, пожалуйста, включить [автообновление] самостоятельно». Пользователь выключил Auto update у эксперимента 702 в DECIMA, потому что данных за день запуска ещё нет, а DECIMA сама выключает автообновление после нескольких неудачных расчётов. Нужно включить его обратно, когда данные за 07.12 загружены. Пиши по-русски; говори Apple/Google, не iOS/Android.
+
+Эксперимент: «702. Увеличение стоимости видео (Once, Winksy)», experiment_id 88b21abd-c99e-4102-9332-142054c9b357. Папка: /Users/lmao/PycharmProjects/AB_Confluence/experiments/702 (не git).
+
+Шаги:
+1. Проверить текущее состояние во встроенном браузере (инструменты mcp__Claude_Browser__*; пользователь уже вошёл в DECIMA в этом профиле). Открой https://decima.sdvcloud.net/next/experiments и выполни в странице (javascript_tool, только чтение): `const e=await (await fetch('/api/v1/experiments/by-id/88b21abd-c99e-4102-9332-142054c9b357',{credentials:'include'})).json(); ({auto_update:e.summary.auto_update,status:e.summary.status,last_success_at:e.summary.last_success_at,consecutive_failures:e.summary.consecutive_failures})`. Если auto_update уже true — ничего не меняй, коротко сообщи и закончи. Если страница просит вход — не вводи пароли, сообщи пользователю, что нужно войти в DECIMA во встроенном браузере, и закончи.
+2. Проверить готовность данных: `cd /Users/lmao/PycharmProjects/AB_Confluence/experiments/702 && /opt/anaconda3/bin/python3 check_ready_autoupdate.py` (только SELECT, агрегаты). Последняя строка — `READY yes` или `READY no`. Если `READY no` — Auto update НЕ включай; сообщи, каких источников не хватает (поля max_at), и что в 14:00 будет запасная попытка (задача 702-decima-autoupdate-on-retry).
+3. Если `READY yes`: в списке экспериментов найди строку «702. Увеличение стоимости видео (Once, Winksy)», нажми у неё кнопку Edit (aria-label «Edit»). В окне «Edit 702…» на вкладке Basics включи переключатель «Auto update» (role=switch, сейчас aria-checked=false). Больше ничего в форме не трогай (статус, даты, owner, метрики, SQL остаются как есть). Нажми «Save experiment». Если форма показывает ошибку валидации или просит менять что-то ещё — не сохраняй, нажми Cancel и сообщи текст ошибки.
+4. Проверить результат тем же fetch из шага 1: auto_update должен быть true, status active, owner r.zakirov@getonce.com. Если не так — сообщи как есть, повторно не сохраняй.
+5. Дописать строку в /Users/lmao/PycharmProjects/AB_Confluence/experiments/702/README.md в раздел «## Хронология решений» (в конец списка): «- 08.12.2026: Auto update в DECIMA включён по просьбе пользователя от 07.12 (данные за 07.12 загружены: checks/ready_autoupdate.json); сверено, auto_update = true.» — или, если не включал, причину.
+
+Ограничения: в DECIMA меняй только переключатель Auto update этого эксперимента — не меняй статус, решение, метрики, другие эксперименты. BigQuery — только SELECT. Не трогай Confluence, Jira, Slack, Notion. Секреты не читай и не выводи. Итог — 2–4 строки: что сделано и что проверено.

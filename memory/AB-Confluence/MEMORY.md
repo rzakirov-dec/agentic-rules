@@ -1,0 +1,13 @@
+- [Analysis rules priority](analysis-rules-priority.md) — which rule files govern local A/B analysis; reference examples 649/621/623
+- [Report style](analysis-report-style.md) — Russian name+code, commas, restrained bold, Slack 8–15 lines; facts not filler, unambiguous plain wording for managers
+- [Workflow permissions](analysis-workflow-permissions.md) — dry-run only without OK; no Decima/infra changes; reg_completed not default
+- [Multiple testing](multiple-testing-policy.md) — Holm for decision families, BH only exploratory, no global correction
+- [Design YAML rules](design-yaml-rules.md) — checks, 684-format scenario table, margins never invented
+- [Confluence access](confluence-access.md) — API token dead (403); read SPEC via browser session + in-page REST fetch
+- [Analysis timing](analysis-timing.md) — design-only tasks stop at design; no results before the agreed summary date
+- [Design for managers](design-for-managers.md) — no process/tech/QA details in design; 684 format, tech in technical_notes
+- [Jira stage statuses](jira-stage-statuses.md) — In Review only after user approval; Fable acceptance ≠ approval
+- [Platform naming](platform-naming.md) — Apple/Google, never iOS/Android, in designs, reports, Slack
+- [No Slack on Confluence](confluence-no-slack-section.md) — Slack summary never goes on the PA page; cut it before publishing
+- [DECIMA first](analysis-decima-first.md) — results from DECIMA calc; local BQ only for gaps; no window swaps; "map as in X" = X’s DECIMA keys, cumulative
+- [Slack results format](slack-results-format.md) — #once_dev: SPEC link «– итоги» post + quoted thread summary, italic sections, no emoji

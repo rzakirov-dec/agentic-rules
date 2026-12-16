@@ -1,0 +1,15 @@
+{
+  "_comment": "Шаблон MCP-серверов пользователя. Не копировать как есть: добавить в ~/.claude.json скриптом из SETUP.md, п. 10. Токены — только в связке ключей или в ~/.claude.json, не в репозитории.",
+  "mcpServers": {
+    "decima": {
+      "type": "http",
+      "url": "https://decima.sdvcloud.net/mcp",
+      "headersHelper": "~/PycharmProjects/agentic-rules/bin/decima-mcp-headers.sh"
+    },
+    "superset": {
+      "type": "http",
+      "url": "https://superset-mcp.sdgroup.ai/mcp",
+      "headers": { "Authorization": "Bearer <ТОКЕН SUPERSET — получить новый, старый отвечает 401>" }
+    }
+  }
+}
