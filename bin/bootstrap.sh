@@ -53,7 +53,7 @@ link() {  # link <цель в репо> <путь ссылки> [rules|state]
 echo "== Правила, навыки, приёмщики"
 link "$R/claude/CLAUDE.md" "$C/CLAUDE.md"
 for s in "$R"/claude/skills/*/; do s="${s%/}"; link "$s" "$C/skills/$(basename "$s")"; done
-link "$R/claude/agents" "$C/agents" state   # папка целиком; чужие приёмщики (Децима) остаются в ней, но в git не входят. Папка целиком: инструменты Claude не правят файлы-ссылки, а в папке-ссылке правят
+link "$R/claude/agents" "$C/agents" state   # папка целиком: инструменты Claude не правят файлы-ссылки, а в папке-ссылке правят
 # acceptance-reviewer раньше лежал только в проекте Once_researches; теперь он глобальный
 P_AGENT="$HOME/PycharmProjects/Once_researches/.claude/agents/acceptance-reviewer.md"
 if [ -f "$P_AGENT" ] && [ ! -L "$P_AGENT" ]; then
